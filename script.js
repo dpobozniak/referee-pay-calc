@@ -1,10 +1,25 @@
-import { calculateNetValue } from "./calculate.js";
+import { calculateNetValue, costsApplyByDefault } from "./calculate.js";
 import { trackCalculation } from "./analytics.js";
 
 const grossInput = document.getElementById("grossValue");
 const kilometersInput = document.getElementById("kilometers");
 const costsInput = document.getElementById("costs");
 const formElement = document.getElementById("form");
+
+// Tick the costs checkbox automatically based on the gross value, until the
+// user changes it by hand (some clubs always want costs, whatever the amount).
+// "change" fires only for user clicks, not for the programmatic update below.
+let costsSetManually = false;
+
+costsInput.addEventListener("change", () => {
+  costsSetManually = true;
+});
+
+grossInput.addEventListener("input", () => {
+  if (!costsSetManually) {
+    costsInput.checked = costsApplyByDefault(parseFloat(grossInput.value));
+  }
+});
 
 formElement.addEventListener("submit", (event) => {
   event.preventDefault();

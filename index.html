@@ -1,88 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Delegator - Kalkulator wynagrodzenia</title>
-    <link rel="icon" type="image/png" href="/favicon.svg" />
-    <link rel="stylesheet" href="styles.css" />
-    <!-- Google Analytics -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-6FZ569M6XB"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Delegator - Kalkulator wynagrodzenia</title>
+        <link rel="icon" type="image/png" href="/favicon.svg" />
+        <link rel="stylesheet" href="styles.css" />
+        <!-- Google Analytics -->
+        <script
+            async
+            src="https://www.googletagmanager.com/gtag/js?id=G-6FZ569M6XB"
+        ></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
 
-      gtag("config", "G-6FZ569M6XB");
-    </script>
-  </head>
-  <body>
-    <div class="container">
-      <h1>Kalkulator delegacji</h1>
-      <form id="form">
-        <div class="form-group">
-          <label for="grossValue">Ekwiwalent sędziowski brutto:</label>
-          <input
-            type="number"
-            id="grossValue"
-            placeholder="np. 262"
-            min="0"
-            required
-          />
-        </div>
-        <div class="form-group">
-          <label for="kilometers">Ilość kilometrów:</label>
-          <input
-            type="number"
-            id="kilometers"
-            step="0.1"
-            placeholder="np. 12"
-          />
-        </div>
-        <div class="form-group">
-          <input type="checkbox" id="costs" />
-          <label for="costs">Uwzględnij koszty uzyskania przychodu</label>
-        </div>
-        <button type="submit">Oblicz</button>
-      </form>
+            gtag("config", "G-6FZ569M6XB");
+        </script>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Kalkulator delegacji</h1>
+            <form id="form">
+                <div class="form-group">
+                    <label for="grossValue"
+                        >Ekwiwalent sędziowski brutto:</label
+                    >
+                    <input
+                        type="number"
+                        id="grossValue"
+                        placeholder="np. 262"
+                        min="0"
+                        step="0.1"
+                        required
+                    />
+                </div>
+                <div class="form-group">
+                    <label for="kilometers">Ilość kilometrów:</label>
+                    <input
+                        type="number"
+                        id="kilometers"
+                        min="0"
+                        step="0.1"
+                        placeholder="np. 12"
+                    />
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="costs" />
+                    <label for="costs"
+                        >Uwzględnij koszty uzyskania przychodu</label
+                    >
+                </div>
+                <button type="submit">Oblicz</button>
+            </form>
 
-      <table>
-        <tr>
-          <th>Ekwiwalent sędziowki (brutto)</th>
-          <td data-element="position1"></td>
-        </tr>
-        <tr>
-          <th>Koszty uzyskania przychodu</th>
-          <td data-element="position2"></td>
-        </tr>
-        <tr>
-          <th>Podstawa opodatkowania</th>
-          <td data-element="position3"></td>
-        </tr>
-        <tr>
-          <th>Podatek 12%</th>
-          <td data-element="position4"></td>
-        </tr>
-        <tr>
-          <th>Ekwiwalent sędziowski (netto)</th>
-          <td data-element="position5"></td>
-        </tr>
-        <tr>
-          <th>Dojazd (x1.15)</th>
-          <td data-element="position6"></td>
-        </tr>
-        <tr>
-          <th><b>Razem do wypłaty</b></th>
-          <td><b data-element="position7"></b></td>
-        </tr>
-      </table>
-    </div>
+            <table>
+                <tr>
+                    <th>Ekwiwalent sędziowki (brutto)</th>
+                    <td data-element="position1"></td>
+                </tr>
+                <tr>
+                    <th>Koszty uzyskania przychodu</th>
+                    <td data-element="position2"></td>
+                </tr>
+                <tr>
+                    <th>Podstawa opodatkowania</th>
+                    <td data-element="position3"></td>
+                </tr>
+                <tr>
+                    <th>Podatek 12%</th>
+                    <td data-element="position4"></td>
+                </tr>
+                <tr>
+                    <th>Ekwiwalent sędziowski (netto)</th>
+                    <td data-element="position5"></td>
+                </tr>
+                <tr>
+                    <th>Dojazd (x1.15)</th>
+                    <td data-element="position6"></td>
+                </tr>
+                <tr>
+                    <th><b>Razem do wypłaty</b></th>
+                    <td><b data-element="position7"></b></td>
+                </tr>
+            </table>
+        </div>
 
-    <script type="module" src="script.js"></script>
-  </body>
+        <script type="module" src="script.js"></script>
+    </body>
 </html>

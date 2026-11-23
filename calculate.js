@@ -1,8 +1,24 @@
-import { COST_OF_INCOME, TAX_RATE, TRAVEL_ALLOWANCE_RATE } from "./consts.js";
+import {
+  COST_OF_INCOME,
+  NO_COSTS_LIMIT,
+  TAX_RATE,
+  TRAVEL_ALLOWANCE_RATE,
+} from "./consts.js";
+
+// Bills up to 200 zł gross have no costs of income (taxation base = gross),
+// so the "include costs" checkbox is ticked by default only above that limit.
+export function costsApplyByDefault(grossValue) {
+  return grossValue > NO_COSTS_LIMIT;
+}
 
 export function calculateNetValue(grossValue, kilometers, countCosts) {
-  if (isNaN(grossValue)) {
+  if (isNaN(grossValue) || grossValue < 0) {
     alert("Please enter a valid gross value.");
+    return;
+  }
+
+  if (kilometers < 0) {
+    alert("Please enter a valid number of kilometers.");
     return;
   }
 
@@ -22,7 +38,7 @@ export function calculateNetValue(grossValue, kilometers, countCosts) {
   const position5 = position1 - position4;
 
   // Step 6: Travel allowance (kilometers * 1.15) - only if kilometers are provided
-  const position6 = isNaN(kilometers) ? 0 : kilometers * TRAVEL_ALLOWANCE_RATE;
+  const position6 = isNaN(kilometers) ? 0 : calculateTravelAllowance(kilometers);
 
   // Step 7: Final net value (net value + travel allowance)
   const position7 = position5 + position6;
@@ -36,4 +52,15 @@ export function calculateNetValue(grossValue, kilometers, countCosts) {
     travelAllowance: position6.toFixed(2),
     finalNetValue: position7.toFixed(2),
   };
+}
+
+// Kilometers * rate, rounded half-up to full grosze.
+// Computed on integers (tenths of a km, grosze) because floating point
+// can't represent values like 14.145 exactly and would round them down.
+// Assumes kilometers have at most one decimal place (input step="0.1").
+function calculateTravelAllowance(kilometers) {
+  const tenthsOfKm = Math.round(kilometers * 10);
+  const rateInGrosze = Math.round(TRAVEL_ALLOWANCE_RATE * 100);
+  const grosze = Math.round((tenthsOfKm * rateInGrosze) / 10);
+  return grosze / 100;
 }
