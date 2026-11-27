@@ -33,8 +33,8 @@ The app is built using HTML, CSS, and JavaScript (with ES6 modules).
 1. **Clone the Repository**:
 
    ```bash
-   git clone https://github.com/dpobozniak/expense-calc.git
-   cd expense-calc
+   git clone https://github.com/dpobozniak/referee-pay-calc.git
+   cd referee-pay-calc
    ```
 
 2. **Start a Local Development Server**:
