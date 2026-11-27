@@ -1,8 +1,8 @@
-# Net Value Calculator
+# Referee Fee Calculator (Kalkulator ekwiwalentu sędziowskiego)
 
 ## Overview
 
-This project is a web-based application that calculates the net value from the gross value provided by the user. It allows users to input a gross value and optionally calculate a travel allowance based on a number of kilometers. The app then displays detailed calculations, including costs of obtaining income, taxation base, tax, and net value, with the results presented in a table.
+This project is a web-based application that helps ice hockey referees calculate the net payout for a game from the gross referee fee (ekwiwalent sędziowski). It allows users to input a gross value and optionally calculate a travel allowance based on a number of kilometers. The app then displays detailed calculations, including costs of obtaining income, taxation base, tax, and net value, with the results presented in a table.
 
 The app is built using HTML, CSS, and JavaScript (with ES6 modules).
 
