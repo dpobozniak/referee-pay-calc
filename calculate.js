@@ -13,12 +13,12 @@ export function costsApplyByDefault(grossValue) {
 
 export function calculateNetValue(grossValue, kilometers, countCosts) {
   if (isNaN(grossValue) || grossValue < 0) {
-    alert("Please enter a valid gross value.");
+    alert("Podaj prawidłową kwotę brutto.");
     return;
   }
 
   if (kilometers < 0) {
-    alert("Please enter a valid number of kilometers.");
+    alert("Podaj prawidłową liczbę kilometrów.");
     return;
   }
 
